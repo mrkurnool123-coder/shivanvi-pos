@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-navy-950: #061124;
+  --color-navy-900: #0b1e3f;
+  --color-navy-800: #132e5c;
+  --color-cobalt-600: #2563eb;
+  --color-cobalt-700: #1d4ed8;
+  --color-cobalt-800: #1e3a8a;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0f766e;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body), "Noto Sans Telugu", system-ui, sans-serif;
+    color: #0f172a;
+    background-color: #ffffff;
+    overflow-x: clip;
+  }
+
+  .font-telugu {
+    font-family: "Noto Sans Telugu", var(--font-body), system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.hero-surface {
+  background:
+    radial-gradient(62% 58% at 88% 12%, rgba(37, 99, 235, 0.14) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(46% 48% at 10% 8%, rgba(13, 148, 136, 0.10) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(38% 36% at 62% 95%, rgba(245, 158, 11, 0.08) 0%, rgba(255, 255, 255, 0) 70%),
+    #ffffff;
+}
+
+.sapphire-surface {
+  background:
+    radial-gradient(50% 60% at 92% 10%, rgba(13, 148, 136, 0.24) 0%, rgba(11, 30, 63, 0) 68%),
+    radial-gradient(48% 58% at 8% 92%, rgba(37, 99, 235, 0.28) 0%, rgba(11, 30, 63, 0) 70%),
+    linear-gradient(135deg, #07152e 0%, #0d2552 55%, #09303f 100%);
+}
+
+.section-tint-sky {
+  background: linear-gradient(180deg, #f3f7fe 0%, #eef5fc 100%);
+}
+
+.section-tint-warm {
+  background: linear-gradient(180deg, #fbfaf7 0%, #f4f7fc 100%);
+}
+
+.subtle-card-lift {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+}
+
+.subtle-card-lift:hover {
+  transform: translateY(-2px);
+}

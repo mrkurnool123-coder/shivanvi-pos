@@ -1,0 +1,6 @@
+{
+  "name": "SHIVANVI GLOBAL SOLUTIONS",
+  "description": "All-in-one enterprise hospitality POS, payroll, GST billing, and operations management platform built for fine dining, cafes, QSRs, bars, and cloud kitchens.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
