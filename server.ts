@@ -4,6 +4,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
+import { createEmployeePortalRouter } from './server/employeePortal.ts';
 
 dotenv.config();
 
@@ -151,6 +152,7 @@ function pushBounded<T>(list: T[], record: T): void {
 
 async function startServer(): Promise<void> {
   const app = express();
+  app.use('/api/portal', express.json({ limit: '7mb' }), createEmployeePortalRouter());
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/api/health', (_req, res) => {

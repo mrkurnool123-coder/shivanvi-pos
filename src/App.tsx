@@ -26,6 +26,7 @@ import {
   CareerApplyModal,
   ResourceReaderModal,
 } from './components/InteractiveModals';
+import { EmployeePortalPage } from './components/portal/EmployeePortalPage';
 
 const METRIC_ACCENTS = [
   'text-cobalt-700 border-cobalt-600',
@@ -43,6 +44,29 @@ export default function App() {
   } | null>(null);
   const [activeJobRole, setActiveJobRole] = useState<JobRole | null>(null);
   const [activeResource, setActiveResource] = useState<ResourceItem | null>(null);
+  const [showPortal, setShowPortal] = useState<boolean>(
+    () => typeof window !== 'undefined' && window.location.hash === '#employee-portal',
+  );
+
+  const openPortal = useCallback(() => {
+    setShowPortal(true);
+    window.history.replaceState(null, '', '#employee-portal');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const closePortal = useCallback(() => {
+    setShowPortal(false);
+    window.history.replaceState(null, '', '#top');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setShowPortal(window.location.hash === '#employee-portal');
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   const scrollToDemo = useCallback((moduleFocus?: string) => {
     if (moduleFocus) {
@@ -85,9 +109,16 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  if (showPortal) {
+    return <EmployeePortalPage onBackToSite={closePortal} />;
+  }
+
   return (
     <div id="top" className="min-h-screen flex flex-col bg-white text-slate-900">
-      <Navbar onBookDemo={() => scrollToDemo('Full Hospitality Suite')} />
+      <Navbar
+        onBookDemo={() => scrollToDemo('Full Hospitality Suite')}
+        onOpenPortal={openPortal}
+      />
 
       <main className="flex-1">
         {/* 1. Hero Section */}
@@ -266,6 +297,15 @@ export default function App() {
                 <li><a href="#company" className="hover:text-white transition-colors">About Us</a></li>
                 <li><a href="#careers" className="hover:text-white transition-colors">Careers</a></li>
                 <li><a href="#resources" className="hover:text-white transition-colors">Resource Hub</a></li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={openPortal}
+                    className="hover:text-amber-300 text-sky-300 font-medium transition-colors"
+                  >
+                    Employee Portal
+                  </button>
+                </li>
                 <li><a href="#pricing" className="hover:text-white transition-colors">Pricing Plans</a></li>
               </ul>
             </div>

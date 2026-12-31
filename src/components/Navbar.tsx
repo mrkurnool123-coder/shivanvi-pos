@@ -3,17 +3,17 @@ import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onBookDemo: () => void;
+  onOpenPortal: () => void;
 }
 
 const NAV_LINKS = [
   { label: 'Products', href: '#products' },
   { label: 'Outlets', href: '#outlets' },
   { label: 'Pricing', href: '#pricing' },
-  { label: 'Resources', href: '#resources' },
   { label: 'Company', href: '#company' },
 ];
 
-export function Navbar({ onBookDemo }: NavbarProps) {
+export function Navbar({ onBookDemo, onOpenPortal }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -52,6 +52,13 @@ export function Navbar({ onBookDemo }: NavbarProps) {
               {link.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={onOpenPortal}
+            className="text-cobalt-700 hover:text-navy-900 font-semibold transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-cobalt-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600 rounded-sm"
+          >
+            Employee Portal
+          </button>
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
@@ -83,11 +90,21 @@ export function Navbar({ onBookDemo }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-2.5 text-sm font-medium text-slate-700 hover:text-cobalt-700 border-b border-slate-100 last:border-b-0"
+                className="py-2.5 text-sm font-medium text-slate-700 hover:text-cobalt-700 border-b border-slate-100"
               >
                 {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenPortal();
+              }}
+              className="text-left py-2.5 text-sm font-semibold text-cobalt-700 hover:text-navy-900"
+            >
+              Employee Portal
+            </button>
           </nav>
           <button
             type="button"
